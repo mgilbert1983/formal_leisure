@@ -1,0 +1,36 @@
+# FORMAL LEISURE master palette  (v0.1, draft, not locked)
+#
+# Art direction (Mike): "Robert McGinnis paints a David Sanborn album cover in 1986."
+# Nautica colors: cream yellow, white, teal, navy blue, plus cherry red.
+# Hard primary tones, done tastefully.
+#
+# Rules that hold in EVERY direction:
+#   1. Nothing is pure black. The darkest value is `ink` (deep navy).
+#   2. Nothing is pure white. The lightest value is `sail-white` (warm white).
+#   3. Every saturated color must sit on one of the palette hues below
+#      (or the skin family). Off-palette greens, purples, oranges get pulled in.
+#   4. Cherry red is an accent. It should cover a small area of any image.
+#   5. Skin is painted warm (McGinnis): peach light, terracotta shadow, never grey.
+
+inks:
+  ink:          {hex: "#0E1A2E", role: darkest value, replaces black}
+  navy:         {hex: "#1C2F57", role: suits, blazers, deep shadow}
+  navy-mid:     {hex: "#3B5A8A", role: navy fabric in light}
+  shadow-blue:  {hex: "#8EA2B8", role: shadow side of white fabric}
+  sail-white:   {hex: "#F6F1E4", role: lightest value, white suits, shirts}
+  cream-yellow: {hex: "#EFD98E", role: jackets, warm highlights, sun}
+  teal:         {hex: "#1E8C8C", role: secondary color, cars, water, accents}
+  teal-light:   {hex: "#7CC4BC", role: teal in light}
+  cherry:       {hex: "#C4132F", role: accent only (ties, lips, pocket squares, logo)}
+
+skin:
+  skin-light:   {hex: "#EDC2A0"}
+  skin-mid:     {hex: "#CB8B66"}
+  skin-shadow:  {hex: "#8C4F3C"}
+
+limits:
+  black_point_min_L: 9        # CIELAB L* of the darkest 0.5% of subject pixels
+  white_point_max_L: 96       # CIELAB L* of the lightest 0.5%
+  hue_tolerance_deg: 22       # how far a saturated pixel may sit from a palette hue
+  chroma_floor: 14            # pixels below this chroma count as neutral
+  min_on_palette_pct: 92      # share of saturated pixels that must be on-palette

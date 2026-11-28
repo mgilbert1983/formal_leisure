@@ -1,0 +1,27 @@
+# Direction C: "Hard Light"
+# The Gulacy / Steranko comic-painting read. Colors snap fully onto the palette,
+# values are cut into a few hard flat planes, a thin navy ink line holds the
+# forms, and two colored rim lights hit the figure: cherry from the left,
+# teal from the right. Hard primaries, still restrained.
+name: Hard Light
+mode: snap
+normalize: {white_balance: 0.9, L_low: 10, L_mid: 50, L_high: 94}
+paint:
+  brush: 12
+  values: 5
+  value_strength: 0.85
+  value_edge: 0.1
+  lines: 0.6
+  value_shape: 6       # bigger = larger, simpler value shapes
+  texture: 0.014
+snap:
+  hue_strength: 1.0
+  chroma_boost: 1.35
+  inks: [navy, teal, cream-yellow, cherry, navy-mid, teal-light]
+  neutral_dark: navy
+  neutral_light: sail-white
+  neutral_tint: 0.8
+skin: {target: skin-mid, hue_strength: 0.75, chroma_boost: 1.35, glow: 0.08}
+rim:
+  - {color: cherry, from: 160, width: 0.008, strength: 0.6, focus: 2.0}
+  - {color: teal-light, from: 20, width: 0.008, strength: 0.6, focus: 2.0}

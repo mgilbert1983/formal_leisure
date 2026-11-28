@@ -1,0 +1,61 @@
+# FORMAL LEISURE asset manifest
+#
+# Every image that goes through the pipeline is listed here once.
+# `category` decides which cutout model and which spec rules apply:
+#   band       – band member photos (active now)
+#   character  – other people / illustrated characters (later)
+#   prop       – objects: cars, briefcases, guns, boats, records... (later)
+#
+# Paths in `file` are relative to the source root (default: /mnt/project-files/uploads/hearth).
+# Boxes are fractions of the image: [left, top, right, bottom].
+#
+# members:   one entry per person to export separately. The box selects which
+#            part of the cutout mask belongs to that person.
+# cleanup:   fixes applied to the photo before cutting out
+#            inpaint_bright – removes light text/logos laid over a dark area
+# exclude:   boxes that are always removed from the mask
+
+sources:
+  - id: band-pinktower
+    category: band
+    file: 14f0e774-aa33-4702-9306-ec67038963f7
+    note: Pink tower, palms. Navy blazer + yellow jacket. Has a logo burned in bottom-left.
+    cleanup:
+      - type: inpaint_bright
+        box: [0.0, 0.83, 0.42, 0.98]
+        threshold: 105
+    members:
+      - name: dark-hair
+        box: [0.0, 0.0, 0.50, 1.0]
+      - name: blond
+        box: [0.50, 0.0, 1.0, 1.0]
+
+  - id: band-whitesuits
+    category: band
+    file: 2c77756b-2610-473f-8a73-a40e7c4f9c59
+    note: White suit with cash + black suit with briefcase. Low-res source (800px).
+    members:
+      - name: blond
+        box: [0.0, 0.0, 0.52, 1.0]
+      - name: dark-hair
+        box: [0.52, 0.0, 1.0, 1.0]
+
+  - id: band-garage-crouch
+    category: band
+    file: 2ca42cae-cd2f-4f98-b631-54ed6cbec354
+    note: Crouching in front of the green car in a parking garage.
+    members:
+      - name: blond
+        box: [0.0, 0.0, 0.5, 1.0]
+      - name: dark-hair
+        box: [0.5, 0.0, 1.0, 1.0]
+
+  - id: band-garage-standing
+    category: band
+    file: 45922fa2-8234-4f51-bb35-f9dc4e266881
+    note: Standing beside the green car. Wide shot, figures are small in frame.
+    members:
+      - name: blond
+        box: [0.0, 0.0, 0.5, 1.0]
+      - name: dark-hair
+        box: [0.5, 0.0, 1.0, 1.0]

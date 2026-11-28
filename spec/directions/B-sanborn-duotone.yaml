@@ -1,0 +1,26 @@
+# Direction B: "Sanborn '86"
+# The record-sleeve treatment. Every pixel is mapped by its lightness onto one
+# ramp: ink -> navy -> teal -> cream -> sail-white. Skin keeps a little warmth,
+# cherry red is the only color allowed to break the ramp. Most consistent
+# across mismatched photos.
+name: Sanborn '86
+mode: ramp
+normalize: {white_balance: 1.0, L_low: 8, L_mid: 50, L_high: 95}
+paint:
+  brush: 9
+  values: 6
+  value_strength: 0.6
+  value_edge: 0.25
+  lines: 0.2
+  texture: 0.02
+ramp:
+  stops:                      # position (0 = darkest, 1 = lightest) : ink
+    - [0.00, ink]
+    - [0.30, navy]
+    - [0.55, teal]
+    - [0.82, cream-yellow]
+    - [1.00, sail-white]
+  skin_warmth: 0.45
+  accent: {ink: cherry, hue_range: [5, 40], min_chroma: 38}
+rim:
+  - {color: sail-white, from: 135, width: 0.005, strength: 0.25}
