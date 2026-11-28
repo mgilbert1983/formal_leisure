@@ -32,7 +32,7 @@ def _sector_kernels(radius: int, n: int = 8) -> list[np.ndarray]:
         d = np.angle(np.exp(1j * (ang - c)))
         w = np.clip(np.cos(d * n / 2), 0, None) ** 2 * (np.abs(d) < np.pi / n * 1.5)
         k = (w * gauss).astype(np.float32)
-        k[radius, radius] = k.max() * 0.5
+        k[radius, radius] = max(k.max() * 0.5, 1e-3)  # never an empty sector
         ks.append(k / k.sum())
     return ks
 

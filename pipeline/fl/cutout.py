@@ -72,14 +72,25 @@ def _guided_filter(guide: np.ndarray, src: np.ndarray, r: int, eps: float) -> np
     return cv2.blur(a, k) * I + cv2.blur(b, k)
 
 
+def _model_mask(small: np.ndarray, model: str) -> np.ndarray:
+    from rembg import remove
+
+    return np.asarray(remove(Image.fromarray(small), session=_session(model), only_mask=True))
+
+
 def segment(rgb: np.ndarray, model: str) -> np.ndarray:
     """Return a float32 alpha in [0,1] at the photo's full resolution."""
-    from rembg import remove
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
 
     h, w = rgb.shape[:2]
     small = Image.fromarray(rgb)
     small.thumbnail((2048, 2048), Image.LANCZOS)
-    m = remove(small, session=_session(model), only_mask=True)
+    # The model runs in a throwaway process: BiRefNet's CPU memory is only
+    # fully released when its process exits, and several photos in a row
+    # otherwise run out of memory.
+    with ProcessPoolExecutor(1, mp_context=mp.get_context("spawn")) as ex:
+        m = ex.submit(_model_mask, np.asarray(small), model).result()
     alpha = np.asarray(m, dtype=np.float32) / 255.0
     alpha = cv2.resize(alpha, (w, h), interpolation=cv2.INTER_CUBIC)
     # Edge refinement against the full-res photo, only in the uncertain band.
