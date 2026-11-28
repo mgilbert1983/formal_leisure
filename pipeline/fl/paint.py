@@ -63,7 +63,19 @@ def brush(rgb: np.ndarray, p: dict) -> np.ndarray:
     if r < 1:
         return rgb
     out = kuwahara(rgb, r)
-    out = kuwahara(out, max(1, r // 2))  # second, finer pass softens block shapes
+    if p.get("brush_passes", 2) > 1:
+        out = kuwahara(out, max(1, r // 2))  # finer pass softens block shapes
+    d = p.get("detail", 0.0)
+    if d > 0:
+        # Paint back fine structure (eyelashes, hair strands, fabric weave,
+        # stubble) that the brush flattened. Fine detail only: the big shapes
+        # stay painted.
+        f = rgb.astype(np.float32)
+        sig = 1.2 * s + 0.5
+        hi = f - cv2.GaussianBlur(f, (0, 0), sig)
+        mid = cv2.GaussianBlur(f, (0, 0), sig) - cv2.GaussianBlur(f, (0, 0), sig * 4)
+        out = out.astype(np.float32) + d * hi + 0.5 * d * (mid - (cv2.GaussianBlur(out.astype(np.float32), (0, 0), sig) - cv2.GaussianBlur(out.astype(np.float32), (0, 0), sig * 4)))
+        out = np.clip(out, 0, 255).astype(np.uint8)
     return out
 
 

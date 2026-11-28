@@ -36,7 +36,7 @@ class Spec:
 
 def load_direction(key: str) -> dict:
     """key is a letter (A/B/C) or a file stem."""
-    for p in sorted((SPEC_DIR / "directions").glob("*.yaml")):
+    for p in sorted((SPEC_DIR / "directions").rglob("*.yaml")):  # alternates/ too
         if p.stem == key or p.stem.split("-")[0].upper() == key.upper():
             d = yaml.safe_load(open(p))
             d["_key"] = p.stem

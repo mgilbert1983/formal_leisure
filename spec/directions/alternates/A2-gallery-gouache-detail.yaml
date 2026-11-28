@@ -1,0 +1,26 @@
+# Direction A2: "Gallery Gouache, high detail"  (test variant of the locked spec)
+# The McGinnis read. Photos keep their own colors, but every color is pulled
+# onto the Nautica palette, skin goes warm and luminous, blacks become navy ink,
+# whites become sail-white. Painted in soft gouache value planes, no ink line.
+name: Gallery Gouache HD
+mode: snap
+normalize: {white_balance: 0.8, L_low: 10, L_mid: 45, L_high: 94, strength: 0.4}
+paint:
+  brush: 5
+  brush_passes: 1
+  detail: 0.75        # how much fine photo detail is painted back in
+  values: 7
+  value_strength: 0.2
+  value_edge: 0.5
+  lines: 0.0
+  texture: 0.022
+snap:
+  hue_strength: 0.75          # 0 = keep photo hue, 1 = land exactly on palette hue
+  chroma_boost: 1.15
+  inks: [navy, teal, cream-yellow, cherry, navy-mid, teal-light]
+  neutral_dark: navy          # dark greys/blacks get tinted toward this
+  neutral_light: sail-white   # light greys/whites get tinted toward this
+  neutral_tint: 0.6
+skin: {target: skin-mid, hue_strength: 0.6, chroma_boost: 1.2, glow: 0.06}
+rim:
+  - {color: cream-yellow, from: 135, width: 0.006, strength: 0.35}

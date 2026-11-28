@@ -79,7 +79,10 @@ def normalize(lab: np.ndarray, alpha: np.ndarray, p: dict) -> np.ndarray:
     # keep anchors strictly increasing
     for i in range(1, len(xs)):
         xs[i] = max(xs[i], xs[i - 1] + 0.5)
-    lab[..., 0] = np.interp(L, xs, ys)
+    # `strength` < 1 keeps the photo's own tonal relationships (dark hair stays
+    # dark) and only nudges the photo toward the shared anchors.
+    k = p.get("strength", 1.0)
+    lab[..., 0] = L * (1 - k) + np.interp(L, xs, ys) * k
     return lab
 
 
