@@ -25,7 +25,7 @@ First run downloads the BiRefNet model (~1 GB) into `~/.rembg`.
 
 ## Where things live
 
-- `spec/SPEC.md` – **the locked color spec (v1.0, Gallery Gouache)**, written out in full.
+- `spec/SPEC.md` – **the locked color spec (v1.1, Gallery Gouache)**, written out in full.
 - `spec/palette.yaml` – the master palette and hard limits.
 - `spec/directions/A-gallery-gouache.yaml` – the locked treatment, used by default. Alternates are in `spec/directions/alternates/`.
 - `assets/manifest.yaml` – every source image, its category, members and cleanup.

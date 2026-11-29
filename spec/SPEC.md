@@ -1,6 +1,6 @@
-# FORMAL LEISURE color spec v1.0 (locked)
+# FORMAL LEISURE color spec v1.1 (locked)
 
-**Locked:** 2026-11-28, chosen by Mike  
+**Locked:** 2026-11-28, chosen by Mike. v1.1 keeps photo detail (hair, stubble, fabric) after Mike found v1.0 too flat.  
 **Treatment:** A · Gallery Gouache (`spec/directions/A-gallery-gouache.yaml`)  
 **Palette and hard limits:** `spec/palette.yaml`
 
@@ -39,13 +39,15 @@ done tastefully. Surfaces read as opaque, matte gouache.
 1. **Cutout:** BiRefNet portrait model, edges refined at full resolution,
    logos and text inpainted first, one layer per person.
 2. **Defringe:** background color is pulled out of the cutout edge.
-3. **Brush:** 8-sector Kuwahara filter, brush 10px at 2000px (scales with size).
-4. **Normalize:** 80% neutral white balance; tonal anchors L* 10 / 52 / 94
-   at the 1st / 50th / 99th percentile.
+3. **Brush:** one 8-sector Kuwahara pass, brush 5px at 2000px (scales with
+   size), then 75% of the fine photo detail painted back in.
+4. **Normalize:** 80% neutral white balance; tones nudged 40% toward anchors
+   L* 10 / 45 / 94 at the 1st / 50th / 99th percentile, so dark hair and navy
+   cloth stay dark.
 5. **Color:** hues snapped 75% onto navy, teal, cream-yellow, cherry;
    chroma ×1.15; dark neutrals tinted navy, light neutrals tinted sail-white;
    skin pulled toward skin-mid, chroma ×1.2, slight glow.
-6. **Paint:** 7 soft value planes at 45% strength, no ink line, matte paper
+6. **Paint:** 7 soft value planes at 20% strength, no ink line, matte paper
    and stroke texture.
 7. **Light:** cream-yellow rim light from the upper left at 35%.
 8. **Limits and check:** clamp to the black and white points, then write

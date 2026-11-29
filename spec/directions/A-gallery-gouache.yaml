@@ -1,17 +1,19 @@
-# Direction A: "Gallery Gouache"  (LOCKED spec v1.0, chosen by Mike 2026-11-28)
+# Direction A: "Gallery Gouache"  (LOCKED spec v1.1, high-detail, confirmed by Mike 2026-11-28)
 # The McGinnis read. Photos keep their own colors, but every color is pulled
 # onto the Nautica palette, skin goes warm and luminous, blacks become navy ink,
 # whites become sail-white. Painted in soft gouache value planes, no ink line.
 name: Gallery Gouache
 mode: snap
-normalize: {white_balance: 0.8, L_low: 10, L_mid: 52, L_high: 94}
+normalize: {white_balance: 0.8, L_low: 10, L_mid: 45, L_high: 94, strength: 0.4}
 paint:
-  brush: 10           # brush size in px at 2000px (scales with image)
+  brush: 5            # brush size in px at 2000px (scales with image)
+  brush_passes: 1
+  detail: 0.75        # how much fine photo detail is painted back in
   values: 7           # number of painted value planes
-  value_strength: 0.45
-  value_edge: 0.35    # 0 = hard step between planes, 1 = smooth
+  value_strength: 0.2
+  value_edge: 0.5     # 0 = hard step between planes, 1 = smooth
   lines: 0.0
-  texture: 0.018
+  texture: 0.022
 snap:
   hue_strength: 0.75          # 0 = keep photo hue, 1 = land exactly on palette hue
   chroma_boost: 1.15
